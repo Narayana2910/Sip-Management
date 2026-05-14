@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --color-green:        #1D9E75;
+  --color-green-dark:   #0F6E56;
+  --color-green-light:  #E1F5EE;
+  --color-green-mid:    #5DCAA5;
+  --color-amber:        #EF9F27;
+  --color-amber-light:  #FAEEDA;
+  --color-amber-dark:   #854F0B;
+  --color-blue:         #378ADD;
+  --color-blue-light:   #E6F1FB;
+  --color-blue-dark:    #185FA5;
+  --color-red:          #E24B4A;
+  --color-red-light:    #FCEBEB;
+  --color-red-dark:     #A32D2D;
+  --color-surface:      #FFFFFF;
+  --color-bg:           #F2F1EE;
+  --color-border:       rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; }
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: #F2F1EE;
+  color: #1A1A18;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.3s ease both; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #EEECEA 25%, #F7F6F3 50%, #EEECEA 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}
